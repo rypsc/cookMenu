@@ -23,6 +23,11 @@ release/
 └── cookmenu-v3.0.1.apk     安装包
 ```
 
+## 直接下载
+
+- 最新版 v3.0.2：[点击下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/a2ecd5eaaec1709743ac4521ffc5a402b1ec22bf/release/cookmenu-v3.0.2.apk)
+- 旧版 v3.0.1（用于更新测试）：[点击下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/a9a5d80bfdf1026a79d1a64587e6f00c109a0b04/release/cookmenu-v3.0.1.apk)
+
 ## 安装
 
 1. 下载 `release/` 目录中最新的 APK 文件到手机。
