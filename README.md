@@ -14,9 +14,9 @@ https://qq_40739261.gitcode.io/cookMenu/
 
 也可以直接点击下面链接：
 
-- 1.0 纯图文版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/a94567947e32433f6383cd4a16f4e3c39d2b717b/release/cookmenu-v1.0.apk)
-- 1.1 视频版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/a2ff89c5e63c911e83e2dff14ddfc17a80484ab7/release/cookmenu-v1.1.apk)
-- 1.2 完整版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/199294b7ee738b252e8fb05e78769a8aa2844728/release/cookmenu-v1.2.apk)
+- 1.0 纯图文版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/9814496d12ed7741b05d418a7715efc77abc5c7a/release/cookmenu-v1.0.apk)
+- 1.1 视频版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/288f08682bb4f3fab646d387ab9c1aa4085c60be/release/cookmenu-v1.1.apk)
+- 1.2 完整版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/81151b4a1bcf1e709a36bce9654a310ba9743707/release/cookmenu-v1.2.apk)
 
 | 版本 | versionCode | 功能 |
 |---|---:|---|
@@ -62,7 +62,7 @@ release/
   "apkName": "cookmenu-v1.2.apk",
   "apkUrl": "https://.../cookmenu-v1.2.apk",
   "size": 5947798,
-  "md5": "2536ed5d4ab2dda64dd268ffbb7d6db2",
+  "md5": "2d2748ff53d3789d089cdf85a6eec415",
   "changelog": "版本说明",
   "force": false
 }
