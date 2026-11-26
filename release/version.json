@@ -1,9 +1,10 @@
 {
-  "versionCode": 4,
-  "versionName": "3.0.1",
-  "apkUrl": "https://raw.gitcode.com/qq_40739261/cookMenu/raw/main/cookmenu-v3.0.1.apk",
-  "size": 5940624,
-  "md5": "d5f14117e651b2d06a6fe49e83fc6b19",
-  "changelog": "3.0.1：修复详情页底部按钮遮挡、20套皮肤磨砂与导航文字优化",
+  "versionCode": 5,
+  "versionName": "3.0.2",
+  "apkName": "cookmenu-v3.0.2.apk",
+  "apkUrl": "https://atomgit.com/qq_40739261/cookMenu/blob/main/release/cookmenu-v3.0.2.apk",
+  "size": 5945789,
+  "md5": "77c5d246a7f777e6b464f6bf8a97f212",
+  "changelog": "新增启动自动检查更新与我的页「检查更新」入口；支持下载并安装新版本。",
   "force": false
 }

@@ -37,11 +37,12 @@ release/
 
 ```json
 {
-  "versionCode": 4,
-  "versionName": "3.0.1",
-  "apkUrl": "https://.../cookmenu-v3.0.1.apk",
-  "size": 5940624,
-  "md5": "d5f14117e651b2d06a6fe49e83fc6b19",
+  "versionCode": 5,
+  "versionName": "3.0.2",
+  "apkName": "cookmenu-v3.0.2.apk",
+  "apkUrl": "https://.../cookmenu-v3.0.2.apk",
+  "size": 5945789,
+  "md5": "77c5d246a7f777e6b464f6bf8a97f212",
   "changelog": "本次更新说明",
   "force": false
 }
@@ -53,7 +54,8 @@ release/
 |---|---|
 | `versionCode` | 版本号，必须比旧版本大才会提示更新 |
 | `versionName` | 展示给用户的版本名 |
-| `apkUrl` | 安装包下载地址 |
+| `apkName` | 安装包文件名，客户端通过它获取最新下载地址 |
+| `apkUrl` | 安装包页面地址（人工查看用） |
 | `size` | 安装包字节数 |
 | `md5` | 安装包校验值 |
 | `changelog` | 更新说明 |
