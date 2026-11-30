@@ -12,6 +12,12 @@
 https://qq_40739261.gitcode.io/cookMenu/
 ```
 
+GitHub 镜像下载页：
+
+```text
+https://rypsc.github.io/cookMenu/
+```
+
 也可以直接点击下面链接：
 
 - 1.0 纯图文版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/6c9a372a1ddedb21512dffbd9cf883cce66b9c01/release/cookmenu-v1.0.apk)
