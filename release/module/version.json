@@ -1,0 +1,160 @@
+{
+  "module": "cook",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "zipName": "cook-module-v1.0.zip",
+  "size": 2187257,
+  "sha256": "ae3b82f3a185ed9f46f59eb8ec1371dcd001723ae1f29ca5713e6d8c83ee96ce",
+  "files": 37,
+  "builtAt": "2026-12-02 16:39:09",
+  "manifest": [
+    {
+      "path": "css/app.css",
+      "sha256": "2c6b1890daf054ac812e8547ef56e1a0a1a5767142088c9deb5160089c271546"
+    },
+    {
+      "path": "images/icon-144.png",
+      "sha256": "db897ce9fc533d72230db039623c0bb660ad25b8679f0e50ec9d06b18ee6949d"
+    },
+    {
+      "path": "images/icon-192.png",
+      "sha256": "5bb441e17236a25253764f4847c13ad27b2813e8de8e2e228882d2636246257c"
+    },
+    {
+      "path": "images/icon-48.png",
+      "sha256": "9f7cce5412396f4df802c5ba924bd39fb117e269af60d89f44573701dc06f6fe"
+    },
+    {
+      "path": "images/icon-512.png",
+      "sha256": "b1ce3eb4bfba03947e01cac5cc69f67e9982d3ab85ee6372a433af08b53a35f5"
+    },
+    {
+      "path": "images/icon-72.png",
+      "sha256": "faed54bb84c3938b47dbb9524dd041401c6a3781401df9498a331244b9fe0621"
+    },
+    {
+      "path": "images/icon-96.png",
+      "sha256": "904ff2c2f54ef6cfa5b69e5e2cc7a1cbf234ea6be5f618b6e60e7b71c6e0d49c"
+    },
+    {
+      "path": "images/skins/skin1.jpg",
+      "sha256": "504a84991e1f0cb534a9a8822ed2e11397b43dd3efa6d46e31bf0d52e85ee377"
+    },
+    {
+      "path": "images/skins/skin10.jpg",
+      "sha256": "4b4e8111ee2a198a643d6b5dcc6d0c5488902aad2c0a1e1dd8450546ac93a632"
+    },
+    {
+      "path": "images/skins/skin11.jpg",
+      "sha256": "de6d30d0c13dffbaba78420cb2c0fdfd8f24f001552ddd1f8890ef1f9152785d"
+    },
+    {
+      "path": "images/skins/skin12.jpg",
+      "sha256": "17259f5d9ae166401cd5828a40f7af090e272e30e6a352c0a95cc48e6c33af48"
+    },
+    {
+      "path": "images/skins/skin13.jpg",
+      "sha256": "965a6346a02a6ac2fc5c785cc832205096025bb38d02456ed89ff4377132444e"
+    },
+    {
+      "path": "images/skins/skin14.jpg",
+      "sha256": "ad733204c2dc68889f2a120b9e87e4f1ec5f2da191795c4437d08490d33d5f98"
+    },
+    {
+      "path": "images/skins/skin15.jpg",
+      "sha256": "590a0d2c031087dd3da219c4ae1930846c413aed441f195cca5cf7c44f849672"
+    },
+    {
+      "path": "images/skins/skin16.jpg",
+      "sha256": "ee6ad231a431772fd8c00cc88c8db4b59d12f2764ff64c0be84883fa6fbf3409"
+    },
+    {
+      "path": "images/skins/skin17.jpg",
+      "sha256": "2086200441833a5eeae5efb9ef7110e94e0fb03e8f8c925afcab733240563826"
+    },
+    {
+      "path": "images/skins/skin18.jpg",
+      "sha256": "ce47c1514ce8639d06bad5879df5846523191dff11ec2d6cc4866c5e0d2e4257"
+    },
+    {
+      "path": "images/skins/skin19.jpg",
+      "sha256": "1597040c66eb18c2dcb65d5f24820e68c2cbd2e0da7dff7e81ac297981e07cde"
+    },
+    {
+      "path": "images/skins/skin2.jpg",
+      "sha256": "1ba2450d8c8fd001d5635b83a9617403c7d048a4f5abb73f7bdeb87ba5c7a5d3"
+    },
+    {
+      "path": "images/skins/skin20.jpg",
+      "sha256": "0bc06f31a5fe27cf8956442d098c9896df8cc72968cbddb3ea23e18be4f8524d"
+    },
+    {
+      "path": "images/skins/skin3.jpg",
+      "sha256": "97bb961f9262130dc17480b1c2635e534b15a283ffdfa1172baef29787259fa6"
+    },
+    {
+      "path": "images/skins/skin4.jpg",
+      "sha256": "8bb1a00054c2429157e7b45477009204a5ca31add66c4fb311260e255836628d"
+    },
+    {
+      "path": "images/skins/skin5.jpg",
+      "sha256": "f02cadb17e20fee23b639d65550dc258fa8761c51cb2d0444ba285c58b9f75bc"
+    },
+    {
+      "path": "images/skins/skin6.jpg",
+      "sha256": "ec1a32c4d41a4c27a39b9728d5825cd10f32c29a281939a12fca3d0b4bdfbada"
+    },
+    {
+      "path": "images/skins/skin7.jpg",
+      "sha256": "4a769a68e22ce2c0e3b64e5450ed4d23cd78dbba365ba623f5f46857c67353d5"
+    },
+    {
+      "path": "images/skins/skin8.jpg",
+      "sha256": "00ade3e23795fc25a46e1271513694b88c144f091b6398c4b5b457aa48008172"
+    },
+    {
+      "path": "images/skins/skin9.jpg",
+      "sha256": "004f722e98f80afae9789e0baffaceee160904a7285162feaf99a2d40e04c5a8"
+    },
+    {
+      "path": "index.html",
+      "sha256": "4be65ea0e37ddda087e7f62c4a3a1c5614afea635e3fb354f488cd24345795d8"
+    },
+    {
+      "path": "js/app.js",
+      "sha256": "76646b3aa5536cad984b2837931b546d1a8343d9ee8e087771147fea2301be51"
+    },
+    {
+      "path": "js/config.js",
+      "sha256": "0b2ec5520e6f7f59084a11ea11e8c17bd51d3c032e7c6bf8ec819c15450f888e"
+    },
+    {
+      "path": "js/direct.js",
+      "sha256": "f0abf4979b960e1b7522f39b6a8edd8657bd54d9a51483c7728f4ec57f350129"
+    },
+    {
+      "path": "js/longimage.js",
+      "sha256": "e780ec952070863f65b2f62d6f2f3abcc5616a7a7a80c4f2a89583c2f652aaba"
+    },
+    {
+      "path": "js/vendor/hls.min.js",
+      "sha256": "484054e8cd03d3f6d1781fb7f402bdc318d8a4c527f933a95c624e27cc9a9470"
+    },
+    {
+      "path": "js/vendor/vue.min.js",
+      "sha256": "3c1d4b0c549e8de9d4a9bafb12ab70b6a1ac747d07293b98c5b25b6632999afd"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "065c6ab49d27376fa9659101ab6ee72623aab8d9f5dfcd47534ec2459ddf1ae0"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "ba04865da4aeaf43ce61cfdbe39b4e9834e2c6cd55b9929f605173c7785868bd"
+    },
+    {
+      "path": "sw.js",
+      "sha256": "0b7487ce8a363180d589fa287030e2896e76810eb03dc9d97088763e20e07f80"
+    }
+  ]
+}
