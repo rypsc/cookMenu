@@ -3,10 +3,10 @@
   "versionCode": 1,
   "versionName": "1.0",
   "zipName": "cook-module-v1.0.zip",
-  "size": 2187374,
-  "sha256": "83f4f13e97d8b2f12b7812d986defb540e6659e9f1b5449273608185564f6ece",
+  "size": 2186736,
+  "sha256": "8e15e5eddc0e687844992582c40e5b4f16b97ebb1a374ac0f84a1e3a4c564bb9",
   "files": 37,
-  "builtAt": "2026-12-02 17:28:00",
+  "builtAt": "2026-12-02 17:34:45",
   "manifest": [
     {
       "path": "css/app.css",
@@ -118,7 +118,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "4be65ea0e37ddda087e7f62c4a3a1c5614afea635e3fb354f488cd24345795d8"
+      "sha256": "4cf746ff60e9a36e1949e9434003a47f131f2d85c74ff7ed0d643779f1585d73"
     },
     {
       "path": "js/app.js",
