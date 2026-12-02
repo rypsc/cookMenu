@@ -1,16 +1,16 @@
 {
   "module": "cook",
-  "versionCode": 1,
+  "versionCode": 10,
   "versionName": "1.0",
   "zipName": "cook-module-v1.0.zip",
-  "size": 2186736,
-  "sha256": "8e15e5eddc0e687844992582c40e5b4f16b97ebb1a374ac0f84a1e3a4c564bb9",
-  "files": 37,
-  "builtAt": "2026-12-02 17:34:45",
+  "size": 2188295,
+  "sha256": "20ae89ca838c20ef84fe0bd4121ccebbb8f1a34ed9a8442dead76b55fcbbd190",
+  "files": 38,
+  "builtAt": "2026-12-02 17:56:30",
   "manifest": [
     {
       "path": "css/app.css",
-      "sha256": "2c6b1890daf054ac812e8547ef56e1a0a1a5767142088c9deb5160089c271546"
+      "sha256": "5a84b7a65f6f7c295598eaf0dc8800547dc7e23c0fbed10a25402979823dc5da"
     },
     {
       "path": "images/icon-144.png",
@@ -118,31 +118,35 @@
     },
     {
       "path": "index.html",
-      "sha256": "4cf746ff60e9a36e1949e9434003a47f131f2d85c74ff7ed0d643779f1585d73"
+      "sha256": "4b4f3c44b93061b840d829a43c2100047b199a412ebbf0f3b29bb5446525bdeb"
     },
     {
       "path": "js/app.js",
       "sha256": "fd692216fe671c7836f05ed4b23ee62e57dd197fabba79e43789692afc700d9f"
     },
     {
+      "path": "js/bridge.js",
+      "sha256": "c828eb29a96baa961117806b583e4ebe34fc5590290a9bd4bf32b0f7d39437e4"
+    },
+    {
       "path": "js/config.js",
-      "sha256": "0b2ec5520e6f7f59084a11ea11e8c17bd51d3c032e7c6bf8ec819c15450f888e"
+      "sha256": "d23bf05e9576c9952c04a92a88f10499cdbd3f5cad1be9cc90cc3a242b35ffe3"
     },
     {
       "path": "js/direct.js",
-      "sha256": "f0abf4979b960e1b7522f39b6a8edd8657bd54d9a51483c7728f4ec57f350129"
+      "sha256": "2445435ef2d178f67efb8aeaadc74f1e1024e1fb5fd463020a7da8973bf9d7db"
     },
     {
       "path": "js/longimage.js",
-      "sha256": "e780ec952070863f65b2f62d6f2f3abcc5616a7a7a80c4f2a89583c2f652aaba"
+      "sha256": "b1105b57d4004c63468be832455a38d03ba13053aeec7c3e6adbef5a6a745524"
     },
     {
       "path": "js/vendor/hls.min.js",
-      "sha256": "484054e8cd03d3f6d1781fb7f402bdc318d8a4c527f933a95c624e27cc9a9470"
+      "sha256": "140827ffa94a2a1f4a34b43c41924f435220eabfaebd4e8b195defc7ec83993d"
     },
     {
       "path": "js/vendor/vue.min.js",
-      "sha256": "3c1d4b0c549e8de9d4a9bafb12ab70b6a1ac747d07293b98c5b25b6632999afd"
+      "sha256": "397d385ac046879e8c3705a4342352254bce100eb5b6cb9cd2772cb07abf790c"
     },
     {
       "path": "manifest.json",
@@ -154,7 +158,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "0b7487ce8a363180d589fa287030e2896e76810eb03dc9d97088763e20e07f80"
+      "sha256": "fbdbdbae28b817b48d690f37b0e77e473a600bf4d8fcad2f8c1ff2e6535fa044"
     }
   ]
 }
