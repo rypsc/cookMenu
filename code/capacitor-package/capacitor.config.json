@@ -1,0 +1,16 @@
+{
+  "appId": "com.internal.recipe.book",
+  "appName": "菜谱大全",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

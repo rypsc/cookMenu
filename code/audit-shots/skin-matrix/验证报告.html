@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>20皮肤 × 9页面 逐格验证报告</title>
+<style>
+  body{margin:0;padding:24px;background:#f6f7f9;color:#1f2328;font:14px/1.7 -apple-system,"Microsoft YaHei",sans-serif}
+  .wrap{max-width:1120px;margin:auto}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:#666;margin-bottom:20px}
+  .cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 18px;min-width:180px}
+  .card b{display:block;font-size:22px;color:#1677ff}
+  .card span{color:#666;font-size:12px}
+  section{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin-bottom:20px}
+  section h2{font-size:16px;margin:0 0 10px}
+  section img{width:100%;border:1px solid #e5e7eb;border-radius:6px}
+  ul{margin:8px 0 0 20px}
+  code{background:#f2f3f5;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>20 套皮肤 × 9 个页面：逐格验证报告</h1>
+  <div class="sub">交付版本：v3.0.1（versionCode 4）· 本地预览 http://localhost:3000 · 自动化断言 + 人工逐格目视核对</div>
+
+  <div class="cards">
+    <div class="card"><b>200 / 200</b><span>页面截图（含详情滚到底 20 张）</span></div>
+    <div class="card"><b>0</b><span>断言失败项</span></div>
+    <div class="card"><b>20</b><span>皮肤全覆盖</span></div>
+    <div class="card"><b>9</b><span>页面全覆盖</span></div>
+  </div>
+
+  <section>
+    <h2>本轮修复的三处问题</h2>
+    <ul>
+      <li><b>分类页标题栏 / 标签栏割裂</b>：根因是分类标签栏在滚动容器内，<code>mask-image</code> 改变了 fixed 背景的包含块，取到不同皮肤图切片。已把标签栏提升到根层，与标题栏同层同背景。</li>
+      <li><b>首页标题与搜索框无间隙</b>：搜索框改为 <code>margin:10px 12px</code>，实测间隙 10px。</li>
+      <li><b>首页分类格子顶满无边距</b>：网格列距 4px → 10px，图标 52px → 50px，按钮增加内边距。</li>
+      <li><b>部分皮肤磨砂过重</b>：模糊半径从 14px 降到 <b>2px</b>（约原来的 0.2），20 套皮肤各自配置遮罩浓度（浅色 0.22~0.28、深色 0.30~0.34），皮肤纹理只比原图略糊，文字仍可读。</li>
+      <li><b>皮肤 03/06/07/19 底部导航文字发灰</b>：为这 4 套皮肤单独配置未选中/选中文字色并加深，已用计算样式断言 + 截图逐张确认。</li>
+      <li><b>首页菜谱卡片不透皮肤</b>：整张卡片改为与分类页二级菜单相同的半透明磨砂。</li>
+      <li><b>详情页底部两个按钮外层有多余磨砂盒</b>：去掉外层铺底和模糊，只保留两个按钮直接摆在皮肤背景上。</li>
+      <li><b>详情页按钮底部被淡出遮挡（真正根因）</b>：按钮原本在滚动容器内，容器的 <code>mask-image</code> 把按钮底部 8px 淡成透明。已把按钮移到滚动容器外，用根组件 <code>detailReady</code> 控制显示；20 张"滚到底"截图逐格确认按钮完整无淡出。</li>
+    </ul>
+  </section>
+
+  <section><h2>首页 · 20 套皮肤</h2><img src="contact-home.png"></section>
+  <section><h2>分类页 · 20 套皮肤</h2><img src="contact-category.png"></section>
+  <section><h2>收藏页 · 20 套皮肤</h2><img src="contact-favorites.png"></section>
+  <section><h2>我的页 · 20 套皮肤</h2><img src="contact-profile.png"></section>
+  <section><h2>搜索页 · 20 套皮肤</h2><img src="contact-search.png"></section>
+  <section><h2>换肤页 · 20 套皮肤</h2><img src="contact-skin.png"></section>
+  <section><h2>列表页 · 20 套皮肤</h2><img src="contact-list.png"></section>
+  <section><h2>详情页 · 20 套皮肤</h2><img src="contact-detail.png"></section>
+  <section><h2>详情页滚到底 · 20 套皮肤</h2><img src="contact-detail-bottom.png"></section>
+  <section><h2>视频页 · 20 套皮肤</h2><img src="contact-video.png"></section>
+</div>
+</body>
+</html>

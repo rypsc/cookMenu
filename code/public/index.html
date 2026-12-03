@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FF6B35">
+  <meta name="description" content="菜谱大全 - 内部菜谱查询应用">
+  <title>菜谱大全</title>
+  <link rel="stylesheet" href="./css/app.css?v=9">
+  <link rel="manifest" href="./manifest.webmanifest?v=9">
+</head>
+<body>
+  <div id="app" :class="{'has-tabbar': showTabBar}">
+    <!-- 顶部状态栏占位（移动端） -->
+    <div v-if="showHeader" class="app-header">
+      <span class="brand" @click="goTab('home')">
+        <span class="brand-text">{{ headerTitle }}</span>
+      </span>
+      <button class="icon-btn header-search" @click="goSearch" aria-label="搜索">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+      </button>
+    </div>
+
+    <!-- 二级列表页固定头部（标题 + 共找到提示，与主页标题栏处理一致） -->
+    <div v-if="currentView === 'list'" class="list-header global-list-header">
+      <button class="back-btn" @click="goBack">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <span class="list-title">{{ (params && params.title) || '菜谱列表' }}</span>
+      <button class="icon-btn" @click="goSearch" aria-label="搜索">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+      </button>
+    </div>
+    <div v-if="currentView === 'list' && listCount > 0" class="list-count global-list-count">共找到 {{ listCount }}+ 道相关菜谱 · 下拉可刷新</div>
+
+    <!-- 首页固定搜索栏（标题下方，与标题留 10px 间隙） -->
+    <div v-if="currentView === 'home'" class="fixed-search home-fixed-search" @click="goSearch">
+      <svg viewBox="0 0 24 24" class="fs-icon"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+      <span>搜菜谱、食材，比如“红烧肉”</span>
+    </div>
+
+    <!-- 分类页固定标签栏：与标题栏属于同一层，避免滚动容器内背景错位 -->
+    <div v-if="currentView === 'category'" class="cat-tabs global-cat-tabs">
+      <button v-for="cat in $root.categories" :key="cat.id" class="cat-tab" :class="{active: $root.activeDim===cat.id}" @click="$root.setDim(cat.id)">
+        {{ cat.name }}
+      </button>
+    </div>
+
+    <!-- 详情页底部操作按钮：必须放在滚动容器外，避免容器 mask 把按钮底部淡出 -->
+    <div v-if="currentView === 'detail' && detailReady" class="detail-actions global-detail-actions">
+      <button class="action-fav" :class="{faved: $root.$refs.page.isFav}" @click="$root.$refs.page.toggleFav()">
+        <span>{{ $root.$refs.page.isFav ? '♥ 已收藏' : '♡ 收藏菜谱' }}</span>
+      </button>
+      <button class="action-save" :class="{busy: $root.$refs.page.saving}" @click="$root.$refs.page.saveLongImage()">
+        <span v-if="!$root.$refs.page.saving">⬇ 保存图文</span>
+        <span v-else>生成中...</span>
+      </button>
+    </div>
+
+    <!-- 内容滚动区（固定栏与导航之间独立滚动） -->
+    <div ref="scroller" class="app-scroller">
+      <!-- 下拉刷新指示器 -->
+      <div class="pull-refresh" :class="{visible: pullRefresh.visible, loading: pullRefresh.loading}" :style="{height: pullRefresh.height + 'px'}">
+        <span v-if="pullRefresh.loading" class="spinner"></span>
+        <span v-else class="pull-icon">↓</span>
+        <span>{{ pullRefresh.loading ? '正在刷新...' : (pullRefresh.ready ? '松开立即刷新' : '下拉刷新') }}</span>
+      </div>
+
+      <!-- 页面内容区 -->
+      <transition :name="pageTransition">
+        <component :is="currentComponent" :key="viewKey" ref="page"></component>
+      </transition>
+    </div>
+
+    <!-- 底部导航 -->
+    <nav v-if="showTabBar" class="tabbar">
+      <button v-for="tab in tabs" :key="tab.id" class="tabbar-item" :class="{active: currentTab===tab.id}" @click="goTab(tab.id)">
+        <span class="tabbar-icon" v-html="tab.icon"></span>
+        <span class="tabbar-label">{{ tab.name }}</span>
+      </button>
+    </nav>
+
+    <!-- 全局 loading -->
+    <div v-if="globalLoading" class="global-loading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- 全局提示 -->
+    <transition name="fade">
+      <div v-if="toast.show" class="toast">{{ toast.msg }}</div>
+    </transition>
+
+    <!-- 更新确认弹窗：只用中文是/否，不显示更新内容 -->
+    <div v-show="updateDialog.show" class="update-mask" style="display:none" @click.self="cancelUpdate">
+      <div class="update-box">
+        <p class="update-title">发现新版本</p>
+        <p class="update-msg">{{ updateDialog.message }}</p>
+        <div class="update-actions">
+          <button class="update-btn ghost" @click="cancelUpdate">否</button>
+          <button class="update-btn primary" @click="confirmUpdate">是</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 组件模板 ========== -->
+
+  <!-- 首页 -->
+  <template id="tpl-home">
+    <div class="page page-home">
+      <div class="section">
+        <div class="section-title">菜品分类 <span class="section-sub">按分类找菜谱</span></div>
+        <div class="category-grid">
+          <button v-for="cat in categories" :key="cat.id" class="cat-item" @click="$root.goCategory(cat.id)">
+            <span class="cat-icon" :style="{background: cat.color + '16', color: cat.color}" v-html="cat.iconSvg || cat.icon"></span>
+            <span class="cat-name">{{ cat.name }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div v-for="(section, sidx) in homeSections" :key="sidx" class="section">
+        <div class="section-title">
+          {{ section.title }}推荐
+          <span class="section-more" @click="$root.goList(section.key, section.title)">更多 ›</span>
+        </div>
+        <div class="recipe-grid">
+          <div v-for="item in section.list" :key="item.id" class="recipe-card" @click="$root.goDetail(item)">
+            <div class="card-img-wrap">
+              <img v-if="item.img" :src="item.img" :alt="item.name" loading="lazy" class="card-img">
+              <div v-else class="card-img placeholder">🍽️</div>
+              <span v-if="item.difficult!==undefined" class="card-diff">{{ diffText(item.difficult) }}</span>
+              <button v-if="$root.hasVideo && Number(item.hasVideo) === 2" class="card-video-badge" @click.stop="$root.goVideo(item)" aria-label="播放视频教程">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="card-body">
+              <p class="card-name">{{ item.name }}</p>
+              <div class="card-meta">
+                <span>⏱ {{ item.takeTime || '—' }}分钟</span>
+                <span>♡ {{ fmtNum(item.favorites) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-if="homeLoading" class="skeleton-wrap">
+        <div v-for="i in 4" :key="i" class="skeleton-card"></div>
+      </div>
+
+      <div class="footer-note">仅内部使用</div>
+    </div>
+  </template>
+
+  <!-- 分类页 -->
+  <template id="tpl-category">
+    <div class="page page-category">
+      <transition name="fade" mode="out-in">
+        <div :key="$root.activeDim" class="cat-content">
+          <div class="cat-banner" :style="{background: currentCat.color + '15'}">
+            <span class="cat-banner-icon" :style="{color: currentCat.color}" v-html="currentCat.iconSvg || currentCat.icon"></span>
+            <div>
+              <p class="cat-banner-title">{{ currentCat.name }}</p>
+              <p class="cat-banner-sub">{{ currentCat.items.length }} 个热门分类</p>
+            </div>
+          </div>
+          <div class="subcat-grid">
+            <button v-for="(item, idx) in currentCat.items" :key="idx" class="subcat-item" @click="$root.goList(item.key, item.name)">
+              <span class="subcat-index">{{ idx+1 }}</span>
+              <span class="subcat-name">{{ item.name }}</span>
+              <svg viewBox="0 0 24 24" class="subcat-arrow"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+        </div>
+      </transition>
+    </div>
+  </template>
+
+  <!-- 列表页 -->
+  <template id="tpl-list">
+    <div class="page page-list">
+      <div class="list-body">
+        <!-- 首次加载骨架屏 -->
+        <div v-if="loading && !loaded" class="skeleton-list">
+          <div v-for="i in 5" :key="i" class="skeleton-list-item">
+            <div class="sk-img"></div>
+            <div class="sk-lines"><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div>
+          </div>
+        </div>
+        <div v-for="item in list" :key="item.id" class="list-card" @click="$root.goDetail(item)">
+          <div class="list-img-wrap">
+            <img v-if="item.img" :src="item.img" :alt="item.name" loading="lazy" class="list-img">
+            <div v-else class="list-img placeholder">🍽️</div>
+            <button v-if="$root.hasVideo && Number(item.hasVideo) === 2" class="list-video-badge" @click.stop="$root.goVideo(item)" aria-label="播放视频教程">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="list-info">
+            <p class="list-name">{{ item.name }}</p>
+            <p class="list-desc" v-if="item.desc">{{ item.desc }}</p>
+            <div class="list-tags">
+              <span class="tag">⏱ {{ item.takeTime || '?分钟' }}</span>
+              <span class="tag">{{ diffText(item.difficult) }}</span>
+              <span class="tag hot">🔥 {{ fmtNum(item.allClick) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="loading && loaded" class="list-loading"><div class="spinner"></div><span>加载中...</span></div>
+        <div v-if="!loading && list.length===0 && loaded" class="empty-state">
+          <div class="empty-icon">🍳</div>
+          <p>暂时没有找到相关菜谱</p>
+          <button class="btn-primary" @click="$root.goHome">去逛逛</button>
+        </div>
+        <div v-if="!loading && list.length>0" class="list-end" @click="loadMore">
+          {{ hasMore ? '上拉加载更多' : '— 已经到底啦 —' }}
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- 搜索页 -->
+  <template id="tpl-search">
+    <div class="page page-search">
+      <div class="search-header">
+        <button class="back-btn" @click="$root.goBack">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" class="sb-icon"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14z"/></svg>
+          <input v-model="keyword" @keyup.enter="doSearch" ref="input" placeholder="搜索菜谱、食材" autocomplete="off">
+          <button v-if="keyword" class="clear-input" @click="keyword='';$refs.input.focus()">✕</button>
+        </div>
+        <button class="search-submit" @click="doSearch">搜索</button>
+      </div>
+
+      <div class="search-content">
+        <div v-if="history.length" class="section">
+          <div class="section-title">搜索历史 <span class="section-clear" @click="clearHistory">清空 🗑</span></div>
+          <div class="chips">
+            <button v-for="(h, i) in history" :key="i" class="chip" @click="searchWord(h)">{{ h }}</button>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">🔥 热门搜索</div>
+          <div class="hot-list">
+            <button v-for="(w, i) in hotKeywords" :key="i" class="hot-item" @click="searchWord(w)">
+              <span class="hot-rank" :class="{'top3': i<3}">{{ i+1 }}</span>
+              <span class="hot-word">{{ w }}</span>
+              <span v-if="i<3" class="hot-flame">🔥</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- 详情页 -->
+  <template id="tpl-detail">
+    <div class="page page-detail">
+      <div v-if="loading" class="detail-skeleton">
+        <div class="sk-hero shimmer"></div>
+        <div class="sk-detail-body">
+          <div class="sk-block">
+            <div class="sk-line w40 shimmer"></div>
+            <div class="sk-line w90 shimmer"></div>
+            <div class="sk-line w70 shimmer"></div>
+          </div>
+          <div class="sk-block">
+            <div class="sk-line w30 shimmer"></div>
+            <div v-for="i in 4" :key="i" class="sk-row shimmer"></div>
+          </div>
+          <div class="sk-block">
+            <div class="sk-line w30 shimmer"></div>
+            <div v-for="i in 3" :key="i" class="sk-step shimmer"></div>
+          </div>
+        </div>
+      </div>
+      <template v-else-if="detail">
+        <div class="detail-hero">
+          <img v-if="detail.img" :src="detail.img" :alt="detail.name" class="detail-cover">
+          <div v-else class="detail-cover placeholder">🍽️</div>
+          <div class="detail-hero-mask"></div>
+          <button class="detail-back" @click="$root.goBack">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button class="detail-fav" :class="{faved: isFav}" @click="toggleFav">
+            <span>{{ isFav ? '♥' : '♡' }}</span>
+          </button>
+          <div class="detail-hero-info">
+            <h1 class="detail-name">{{ detail.name }}</h1>
+            <div class="detail-stats">
+              <span>⏱ {{ detail.takeTime || '?分钟' }}</span>
+              <span>🎯 {{ diffText(detail.difficult) }}</span>
+              <span>♡ {{ fmtNum(detail.favorites) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-content">
+          <div v-if="$root.hasVideo && Number(detail.hasVideo) === 2" class="video-entry" @click="$root.goVideo(detail)">
+            <div class="video-entry-thumb">
+              <img v-if="detail.img" :src="detail.img" :alt="detail.name">
+              <span class="video-play-icon">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <div class="video-entry-info">
+              <p class="video-entry-title">视频教程</p>
+              <p class="video-entry-sub">跟着视频一起做，更直观</p>
+            </div>
+            <span class="video-entry-arrow">›</span>
+          </div>
+
+          <div v-if="detail.desc" class="detail-block">
+            <h2 class="block-title"><span class="block-icon">📝</span> 菜品简介</h2>
+            <p class="detail-desc">{{ detail.desc }}</p>
+          </div>
+
+          <div v-if="allIngredients.length" class="detail-block">
+            <h2 class="block-title"><span class="block-icon">🥣</span> 用料</h2>
+            <div class="ingredient-table">
+              <div class="ing-head"><span>食材</span><span>用量</span></div>
+              <div v-for="(ing, i) in allIngredients" :key="i" class="ing-row" :class="{'ing-group': ing.isGroup}">
+                <template v-if="ing.isGroup"><span class="ing-group-label">{{ ing.name }}</span></template>
+                <template v-else><span>{{ ing.name }}</span><span class="ing-amount">{{ ing.amount }}</span></template>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="detail.steps && detail.steps.length" class="detail-block">
+            <h2 class="block-title"><span class="block-icon">👨‍🍳</span> 做法步骤 <span class="step-count">共{{ detail.steps.length }}步</span></h2>
+            <div class="steps-list">
+              <div v-for="step in detail.steps" :key="step.num" class="step-item">
+                <div class="step-head"><span class="step-num">{{ step.num }}</span><p class="step-text">{{ step.text }}</p></div>
+                <img v-if="step.img" :src="step.img" :alt="'步骤'+step.num" class="step-img" loading="lazy" @click="previewImage(step.img)">
+              </div>
+            </div>
+          </div>
+
+          <div v-if="detail.tip" class="detail-block">
+            <h2 class="block-title"><span class="block-icon">💡</span> 小贴士</h2>
+            <p class="detail-tip">{{ detail.tip }}</p>
+          </div>
+
+        </div>
+
+        <!-- 图片预览 -->
+        <transition name="fade">
+          <div v-if="preview" class="image-preview" @click="preview=''">
+            <img :src="preview" alt="步骤大图">
+            <span class="preview-close">✕ 点击关闭</span>
+          </div>
+        </transition>
+      </template>
+      <div v-else class="empty-state">
+        <div class="empty-icon">😕</div>
+        <p>菜谱加载失败</p>
+        <button class="btn-primary" @click="$root.goBack">返回重试</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- 收藏页 -->
+  <template id="tpl-favorites">
+    <div class="page page-favorites">
+      <div class="fav-content">
+        <div v-if="favorites.length" class="list-body">
+          <div v-for="item in favorites" :key="item.id" class="list-card" @click="$root.goDetail(item)">
+            <div class="list-img-wrap">
+              <img v-if="item.img" :src="item.img" :alt="item.name" loading="lazy" class="list-img">
+              <div v-else class="list-img placeholder">🍽️</div>
+            </div>
+            <div class="list-info">
+              <p class="list-name">{{ item.name }}</p>
+              <div class="list-tags"><span class="tag">⏱ {{ item.takeTime || '?分钟' }}</span></div>
+            </div>
+            <button class="fav-remove" @click.stop="removeFav(item.id)">♥</button>
+          </div>
+        </div>
+        <div v-else class="empty-state">
+          <div class="empty-icon">♡</div>
+          <p>还没有收藏的菜谱</p>
+          <p class="empty-sub">看到喜欢的菜谱，点一下收藏吧</p>
+          <button class="btn-primary" @click="$root.goHome">去逛逛</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- 视频播放页 -->
+  <template id="tpl-video">
+    <div class="page page-video">
+      <div class="video-topbar">
+        <button class="video-back" @click="$root.goBack">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <span class="video-title">{{ title }}</span>
+      </div>
+
+      <div v-if="loading" class="video-state">
+        <div class="spinner"></div><p>正在加载视频...</p>
+      </div>
+      <div v-else-if="error" class="video-state">
+        <p>{{ error }}</p>
+        <button class="video-retry" @click="initVideo">重试</button>
+      </div>
+      <template v-else>
+        <div id="xh-video-wrap" class="video-wrap" @click="touchToggle">
+          <video id="xh-video" :poster="poster" playsinline webkit-playsinline preload="metadata"></video>
+          <div class="video-controls" :class="{hidden: !showControls}">
+            <div class="video-progress" @click="seek">
+              <div class="video-progress-fill" :style="{width: (duration ? currentTime/duration*100 : 0) + '%'}"></div>
+            </div>
+            <div class="video-control-row">
+              <button @click.stop="togglePlay">
+                <svg v-if="!playing" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                <svg v-else viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+              </button>
+              <button @click.stop="skip(-10)" title="后退10秒">
+                <svg viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z" fill="currentColor"/></svg>
+              </button>
+              <button @click.stop="skip(10)" title="快进10秒">
+                <svg viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" fill="currentColor"/></svg>
+              </button>
+              <span class="video-time">{{ timeText }}</span>
+              <button @click.stop="fullscreen" title="全屏">
+                <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="video-bottombar">
+          <button class="video-download" @click="download" :disabled="downloading">
+            <span v-if="!downloading">⬇ 下载视频</span>
+            <span v-else>正在下载 {{ downloadPct }}%</span>
+          </button>
+          <p class="video-hint">支持全屏播放 · 快进快退 · 下载保存</p>
+        </div>
+      </template>
+    </div>
+  </template>
+
+  <!-- 更换皮肤页 -->
+  <template id="tpl-skin">
+    <div class="page page-skin">
+      <div class="simple-header skin-header">
+        <button class="back-btn" @click="$root.goBack">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <h1>更换皮肤</h1>
+        <span class="skin-header-spacer"></span>
+      </div>
+      <div class="skin-content">
+        <div class="skin-subtitle">
+          <span>{{ skins.length }} 套图片主题</span>
+          <span class="skin-current">当前 {{ skins[current-1].name }}</span>
+        </div>
+        <div class="skin-grid">
+          <div v-for="s in skins" :key="s.n" class="skin-item" @click="pick(s.n)">
+            <div class="skin-thumb" :class="{active: current===s.n}" :style="{backgroundImage: 'url(./images/skins/skin'+s.n+'.jpg)'}">
+              <span v-if="current===s.n" class="skin-check">
+                <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <p class="skin-name" :class="{active: current===s.n}">{{ s.name }}</p>
+          </div>
+        </div>
+        <p class="skin-tip">点一下即时切换，全局生效，随时可以换回来</p>
+      </div>
+    </div>
+  </template>
+
+  <!-- 历史版本 -->
+  <template id="tpl-history">
+    <div class="page page-history">
+      <div class="simple-header">
+        <button class="back-btn" @click="$root.goBack">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <h1>历史版本</h1>
+      </div>
+      <div class="history-content">
+        <div v-for="v in versions" :key="v.version" class="history-card">
+          <button class="history-download" @click="$root.downloadHistory(v)" aria-label="下载该版本">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="history-ver">版本 {{ v.version }}</div>
+          <div class="history-meta">versionCode {{ v.code }} · 约 {{ v.sizeText }}</div>
+          <ul>
+            <li v-for="(f, i) in v.features" :key="i">{{ f }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- 我的页 -->
+  <template id="tpl-profile">
+    <div class="page page-profile">
+      <div class="profile-content">
+        <div class="profile-card">
+          <button v-if="$root.hasSkin" class="profile-row" @click="$root.goSkin()">
+            <span class="pr-icon">🎨</span><span class="pr-text">更换皮肤</span><span class="pr-value">{{ currentSkinName }}</span><span class="pr-arrow">›</span>
+          </button>
+          <div class="profile-row static">
+            <span class="pr-icon">👨‍💻</span><span class="pr-text">开发作者</span><span class="pr-value">清风明月</span>
+          </div>
+          <div class="profile-row static">
+            <span class="pr-icon">ℹ️</span><span class="pr-text">关于应用</span><span class="pr-value">v1.2</span>
+          </div>
+          <button class="profile-row" @click="clearCache">
+            <span class="pr-icon">🗑️</span><span class="pr-text">清除缓存</span>
+          </button>
+          <button class="profile-row" @click="$root.checkUpdate(true)">
+            <span class="pr-icon">⬆️</span><span class="pr-text">检查更新</span><span class="pr-value">{{ $root.updateChecking ? '检查中...' : '' }}</span><span class="pr-arrow">›</span>
+          </button>
+          <button class="profile-row" @click="$root.goHistory()">
+            <span class="pr-icon">📜</span><span class="pr-text">历史版本</span><span class="pr-arrow">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </template>
+</div>
+
+<script src="./js/vendor/vue.min.js?v=9"></script>
+<script src="./js/vendor/hls.min.js?v=9"></script>
+<script src="./js/config.js?v=9"></script>
+<script src="./js/direct.js?v=9"></script>
+<script src="./js/longimage.js?v=9"></script>
+<script src="./js/app.js?v=9"></script>
+</body>
+</html>

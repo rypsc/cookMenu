@@ -1,7 +1,11 @@
-# 源码目录：仅保留在本地，不推送到仓库
-code/
+# 构建产物与依赖
+node_modules/
+dist/
+*.log
 
-# 内部文档：仅保留在本地，不推送到仓库
-docs/下载与更新技术实现.md
-docs/项目实现总结.md
-docs/开发需求说明书.md
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# code/release 下的历史 APK 副本（构建产物，正式发布包在仓库根目录 release/）
+code/release/*.apk

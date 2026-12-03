@@ -2,7 +2,7 @@
 
 一款轻量、无登录、无广告的安卓菜谱应用。打开即可按分类浏览菜谱、搜索食材或菜名、查看图文步骤；部分版本还提供视频教程和主题换肤。
 
-本仓库仅用于存放**安装包、版本清单和说明文档**，不包含软件源代码。
+本仓库包含完整源码、安装包、版本清单和说明文档。`code/public/` 是 Web 源码唯一真源，独立 APK 与聚合 App（天池）的模块都从这份源码构建。
 
 ## 版本下载
 
@@ -23,24 +23,42 @@ https://rypsc.github.io/cookMenu/
 - 1.0 纯图文版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/6c9a372a1ddedb21512dffbd9cf883cce66b9c01/release/cookmenu-v1.0.apk)
 - 1.1 视频版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/c7238fd93ee64c160b5e966287253e77dc5383da/release/cookmenu-v1.1.apk)
 - 1.2 完整版：[下载 APK](https://raw.atomgit.com/qq_40739261/cookMenu/blobs/33d47e1995d6f5545ba178e69cd583c70b238765/release/cookmenu-v1.2.apk)
+- 1.3 bug 修复版：[下载 APK](release/cookmenu-v1.3.apk)（versionCode 13）
 
 | 版本 | versionCode | 功能 |
 |---|---:|---|
 | 1.0 | 10 | 图文菜谱、搜索、收藏、保存长图；无视频、无换肤 |
 | 1.1 | 11 | 在 1.0 基础上增加视频播放、全屏、快进快退、视频下载 |
 | 1.2 | 12 | 在 1.1 基础上增加 20 套主题皮肤 |
+| 1.3 | 13 | bug 修复：导航返回链、搜索竞态、分类与收藏；版本升级 |
 
 ## 仓库内容
 
 ```text
 index.html                  版本下载页面
 README.md                   本说明
-docs/详细介绍.md             产品与版本说明
+code/public/                Web 源码（唯一真源）
+code/capacitor-package/     Capacitor 5 安卓工程
+code/docs/                  开发文档
+docs/                       产品与版本说明
 release/
 ├── version.json            版本清单
 ├── cookmenu-v1.0.apk
 ├── cookmenu-v1.1.apk
-└── cookmenu-v1.2.apk
+├── cookmenu-v1.2.apk
+├── cookmenu-v1.3.apk
+└── module/                 供聚合 App 热更新的模块包
+```
+
+## 构建
+
+```bash
+# 独立 APK
+cd code/capacitor-package/android
+JAVA_HOME=<jdk17> ./gradlew assembleDebug --no-daemon
+
+# 聚合模块包（由 collectApp 的构建工具从本仓库源码生成）
+python ../collectApp/code/tools/build-module.py code/public release/module cook 1.0 10
 ```
 
 ## 安装
@@ -63,11 +81,11 @@ release/
 
 ```json
 {
-  "versionCode": 12,
-  "versionName": "1.2",
-  "apkName": "cookmenu-v1.2.apk",
-  "apkUrl": "https://.../cookmenu-v1.2.apk",
-  "size": 5947798,
+  "versionCode": 13,
+  "versionName": "1.3",
+  "apkName": "cookmenu-v1.3.apk",
+  "apkUrl": "https://.../cookmenu-v1.3.apk",
+  "size": <安装包字节数>,
   "md5": "e2c7be0d25ae235725e56dbbbdb3c756",
   "changelog": "版本说明",
   "force": false

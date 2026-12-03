@@ -1,0 +1,72 @@
+{
+  "@platforms": ["android"],
+  "id": "com.internal.recipe.book",
+  "name": "菜谱大全",
+  "version": {
+    "name": "2.0.0",
+    "code": "200"
+  },
+  "description": "内部菜谱查询应用",
+  "keywords": ["菜谱", "做菜", "美食"],
+  "launch_path": "index.html",
+  "icons": {
+    "48": "images/icon-48.png",
+    "72": "images/icon-72.png",
+    "96": "images/icon-96.png",
+    "144": "images/icon-144.png",
+    "192": "images/icon-192.png",
+    "512": "images/icon-512.png"
+  },
+  "developer": {
+    "name": "",
+    "email": "",
+    "url": ""
+  },
+  "plus": {
+    "splashscreen": {
+      "autoclose": true,
+      "waiting": true,
+      "delay": 0
+    },
+    "statusbar": {
+      "background": "#FF6B35",
+      "style": "light",
+      "immersed": true
+    },
+    "useragent_android": {
+      "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "concatenate": false
+    },
+    "useragent_ios": {
+      "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "concatenate": false
+    },
+    "poppin": {
+      "apple": { "USE": false },
+      "google": { "USE": false }
+    },
+    "distribute": {
+      "google": {
+        "packagename": "com.internal.recipe.book",
+        "versionName": "2.0.0",
+        "versionCode": "200",
+        "minSdkVersion": "21",
+        "targetSdkVersion": "33",
+        "applicationName": "菜谱大全",
+        "permissionPlugins": {}
+      },
+      "apple": {}
+    },
+    "permissions": {
+      "Network": {
+        "description": "用于获取菜谱数据"
+      },
+      "XMLHttpRequest": {
+        "description": "跨域请求菜谱数据接口"
+      }
+    },
+    "runtime": {
+      "errors": { "error": "default" }
+    }
+  }
+}
