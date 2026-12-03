@@ -1,11 +1,27 @@
-# 构建产物与依赖
+# 依赖
 node_modules/
+
+# 构建产物
 dist/
+build/
+.gradle/
+code/capacitor-package/node_modules/
+code/capacitor-package/android/.gradle/
+code/capacitor-package/android/build/
+code/capacitor-package/android/app/build/
+code/capacitor-package/android/capacitor-cordova-android-plugins/build/
+code/release/*.apk
+
+# 测试与缓存
+code/tests/
+__pycache__/
+*.pyc
+
+# 日志与临时文件
 *.log
+*.tmp
+*.swp
 
 # 系统文件
 .DS_Store
 Thumbs.db
-
-# code/release 下的历史 APK 副本（构建产物，正式发布包在仓库根目录 release/）
-code/release/*.apk
